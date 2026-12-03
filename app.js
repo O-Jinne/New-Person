@@ -1,6 +1,8 @@
 // ===== 루틴 데이터: 성별(남/여) x 목표모드(벌크업/균형/감량) = 6가지 세트 =====
-// 상체/하체 교차 분할: Day1 상체A(Push:가슴+어깨+삼두), Day2 상체+하체A(하체 위주), Day3 상체B(Pull:등+이두), Day4 상체+하체B(하체 위주)
-// Push/Pull로 나눠 Day1·Day3 볼륨을 균등하게 배분 (이전엔 가슴+등이 전부 Day1에 몰려 불균형)
+// 2026-12 전면 재검토: 허리 부담 최소화(벤트오버 로우·RDL 제거, 헥스바는 2회 남기고 종료),
+// 가슴·어깨 측면·등을 주 2회로 분산, 이두/삼두 볼륨 균형, 러닝은 기본 루틴에서 빼고 필요할 때 추가
+// 장비 제약: 시티드 로우·레그 컬 머신·하단 도르래(케이블 낮은 위치) 없음
+// Day1 상체A(Push), Day2 하체(허벅지 앞)+가슴·어깨·이두, Day3 상체B(Pull), Day4 하체(엉덩이·허벅지 뒤)+등·어깨
 const ROUTINES_MALE = {
   balance: {
     1: {
@@ -12,47 +14,43 @@ const ROUTINES_MALE = {
         { name: "덤벨 숄더 프레스", target: "4세트 x 8~10회" },
         { name: "케이블 푸시다운", target: "3세트 x 12~15회" },
         { name: "덤벨 오버헤드 익스텐션", target: "3세트 x 10~12회" },
-        { name: "케이블 크런치", target: "3세트 x 15~20회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "케이블 크런치", target: "3세트 x 15~20회" }
       ]
     },
     2: {
-      name: "상체+하체 A (하체 위주)",
+      name: "상체+하체 A (허벅지 앞 + 가슴·어깨·이두)",
       exercises: [
         { name: "레그프레스", target: "4세트 x 12~15회" },
-        { name: "힙 쓰러스트", target: "4세트 x 10~12회" },
         { name: "덤벨 불가리안 스플릿 스쿼트", target: "3세트 x 10회 (좌우)" },
         { name: "레그 익스텐션", target: "3세트 x 15회" },
         { name: "카프레이즈", target: "3세트 x 15~20회" },
-        { name: "스컬크러셔", target: "3세트 x 12~15회" },
-        { name: "바벨 컬", target: "3세트 x 10~12회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "덤벨 클로즈그립 프레스", target: "3세트 x 10~12회" },
+        { name: "사이드 레터럴 레이즈", target: "4세트 x 12~15회" },
+        { name: "덤벨 컨센트레이션 컬", target: "3세트 x 12회" }
       ]
     },
     3: {
       name: "상체 B (Pull: 등+이두)",
       exercises: [
         { name: "랫풀다운", target: "4세트 x 8~10회" },
-        { name: "바벨 벤트오버 로우", target: "3세트 x 10~12회" },
         { name: "덤벨 원암 로우", target: "3세트 x 10회 (좌우)" },
+        { name: "체스트 서포티드 덤벨 로우", target: "3세트 x 10~12회" },
         { name: "페이스풀", target: "3세트 x 15회" },
         { name: "바벨 컬", target: "3세트 x 10~12회" },
         { name: "덤벨 해머컬", target: "3세트 x 10~12회" },
-        { name: "케이블 크런치", target: "3세트 x 15~20회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "케이블 크런치", target: "3세트 x 15~20회" }
       ]
     },
     4: {
-      name: "상체+하체 B (하체 위주)",
+      name: "상체+하체 B (허벅지 뒤·엉덩이 + 등·어깨)",
       exercises: [
-        { name: "헥스바 데드리프트", target: "4세트 x 8~10회" },
-        { name: "루마니안 데드리프트", target: "4세트 x 10~12회" },
-        { name: "케틀벨 고블릿 스쿼트", target: "2세트 x 12회" },
+        { name: "헥스바 데드리프트", target: "4세트 x 8~10회 (2회 남기고 종료)" },
+        { name: "덤벨 런지", target: "3세트 x 10회 (좌우)" },
         { name: "카프레이즈", target: "3세트 x 15~20회" },
-        { name: "덤벨 컨센트레이션 컬", target: "3세트 x 12회" },
+        { name: "랫풀다운", target: "3세트 x 10~12회" },
         { name: "사이드 레터럴 레이즈", target: "4세트 x 12~15회" },
         { name: "리어 델트 플라이", target: "3세트 x 12~15회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "케이블 크런치", target: "3세트 x 15~20회" }
       ]
     }
   },
@@ -66,47 +64,43 @@ const ROUTINES_MALE = {
         { name: "덤벨 숄더 프레스", target: "5세트 x 6~8회" },
         { name: "케이블 푸시다운", target: "3세트 x 8~10회" },
         { name: "덤벨 오버헤드 익스텐션", target: "3세트 x 8~10회" },
-        { name: "케이블 크런치", target: "3세트 x 12~15회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "케이블 크런치", target: "3세트 x 12~15회" }
       ]
     },
     2: {
-      name: "상체+하체 A (하체 위주)",
+      name: "상체+하체 A (허벅지 앞 + 가슴·어깨·이두)",
       exercises: [
         { name: "레그프레스", target: "5세트 x 6~8회" },
-        { name: "힙 쓰러스트", target: "5세트 x 6~8회" },
         { name: "덤벨 불가리안 스플릿 스쿼트", target: "4세트 x 8회 (좌우)" },
         { name: "레그 익스텐션", target: "3세트 x 10~12회" },
         { name: "카프레이즈", target: "3세트 x 12~15회" },
-        { name: "스컬크러셔", target: "3세트 x 8~10회" },
-        { name: "바벨 컬", target: "3세트 x 8~10회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "덤벨 클로즈그립 프레스", target: "3세트 x 8~10회" },
+        { name: "사이드 레터럴 레이즈", target: "4세트 x 10~12회" },
+        { name: "덤벨 컨센트레이션 컬", target: "3세트 x 10회" }
       ]
     },
     3: {
       name: "상체 B (Pull: 등+이두)",
       exercises: [
-        { name: "랫풀다운", target: "5세트 x 4~6회" },
-        { name: "바벨 벤트오버 로우", target: "4세트 x 6~8회" },
+        { name: "랫풀다운", target: "5세트 x 6~8회" },
         { name: "덤벨 원암 로우", target: "4세트 x 8회 (좌우)" },
+        { name: "체스트 서포티드 덤벨 로우", target: "3세트 x 8~10회" },
         { name: "페이스풀", target: "3세트 x 12~15회" },
         { name: "바벨 컬", target: "3세트 x 8~10회" },
         { name: "덤벨 해머컬", target: "3세트 x 8~10회" },
-        { name: "케이블 크런치", target: "3세트 x 12~15회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "케이블 크런치", target: "3세트 x 12~15회" }
       ]
     },
     4: {
-      name: "상체+하체 B (하체 위주)",
+      name: "상체+하체 B (허벅지 뒤·엉덩이 + 등·어깨)",
       exercises: [
-        { name: "헥스바 데드리프트", target: "5세트 x 4~6회" },
-        { name: "루마니안 데드리프트", target: "5세트 x 6~8회" },
-        { name: "케틀벨 고블릿 스쿼트", target: "2세트 x 10회" },
+        { name: "헥스바 데드리프트", target: "4세트 x 5~6회 (2회 남기고 종료)" },
+        { name: "덤벨 런지", target: "3세트 x 8회 (좌우)" },
         { name: "카프레이즈", target: "4세트 x 12~15회" },
-        { name: "덤벨 컨센트레이션 컬", target: "3세트 x 10회" },
-        { name: "사이드 레터럴 레이즈", target: "3세트 x 10~12회" },
+        { name: "랫풀다운", target: "3세트 x 8~10회" },
+        { name: "사이드 레터럴 레이즈", target: "4세트 x 10~12회" },
         { name: "리어 델트 플라이", target: "3세트 x 10~12회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "케이블 크런치", target: "3세트 x 12~15회" }
       ]
     }
   },
@@ -120,53 +114,49 @@ const ROUTINES_MALE = {
         { name: "덤벨 숄더 프레스", target: "3세트 x 12~15회" },
         { name: "케이블 푸시다운", target: "3세트 x 15~20회" },
         { name: "덤벨 오버헤드 익스텐션", target: "3세트 x 15~20회" },
-        { name: "케이블 크런치", target: "3세트 x 20회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "케이블 크런치", target: "3세트 x 20회" }
       ]
     },
     2: {
-      name: "상체+하체 A (하체 위주)",
+      name: "상체+하체 A (허벅지 앞 + 가슴·어깨·이두)",
       exercises: [
         { name: "레그프레스", target: "3세트 x 15~20회" },
-        { name: "힙 쓰러스트", target: "3세트 x 15회" },
         { name: "덤벨 불가리안 스플릿 스쿼트", target: "3세트 x 12회 (좌우)" },
         { name: "레그 익스텐션", target: "3세트 x 20회" },
         { name: "카프레이즈", target: "2세트 x 20회" },
-        { name: "스컬크러셔", target: "3세트 x 15~20회" },
-        { name: "바벨 컬", target: "3세트 x 15회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "덤벨 클로즈그립 프레스", target: "3세트 x 12~15회" },
+        { name: "사이드 레터럴 레이즈", target: "4세트 x 15~20회" },
+        { name: "덤벨 컨센트레이션 컬", target: "3세트 x 15회" }
       ]
     },
     3: {
       name: "상체 B (Pull: 등+이두)",
       exercises: [
         { name: "랫풀다운", target: "3세트 x 12~15회" },
-        { name: "바벨 벤트오버 로우", target: "3세트 x 15회" },
         { name: "덤벨 원암 로우", target: "3세트 x 12회 (좌우)" },
+        { name: "체스트 서포티드 덤벨 로우", target: "3세트 x 12~15회" },
         { name: "페이스풀", target: "3세트 x 20회" },
         { name: "바벨 컬", target: "3세트 x 15회" },
         { name: "덤벨 해머컬", target: "3세트 x 15~20회" },
-        { name: "케이블 크런치", target: "3세트 x 20회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "케이블 크런치", target: "3세트 x 20회" }
       ]
     },
     4: {
-      name: "상체+하체 B (하체 위주)",
+      name: "상체+하체 B (허벅지 뒤·엉덩이 + 등·어깨)",
       exercises: [
-        { name: "헥스바 데드리프트", target: "3세트 x 12~15회" },
-        { name: "루마니안 데드리프트", target: "4세트 x 15회" },
-        { name: "케틀벨 고블릿 스쿼트", target: "2세트 x 15회" },
+        { name: "헥스바 데드리프트", target: "3세트 x 12~15회 (2회 남기고 종료)" },
+        { name: "덤벨 런지", target: "3세트 x 12회 (좌우)" },
         { name: "카프레이즈", target: "3세트 x 20회" },
-        { name: "덤벨 컨센트레이션 컬", target: "3세트 x 15회" },
+        { name: "랫풀다운", target: "3세트 x 12~15회" },
         { name: "사이드 레터럴 레이즈", target: "4세트 x 15~20회" },
         { name: "리어 델트 플라이", target: "3세트 x 15~20회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "케이블 크런치", target: "3세트 x 20회" }
       ]
     }
   }
 };
 
-// 여성용: 하체 A/B에 힙 자극 분산(A=케이블킥백, B=힙쓰러스트). 상체는 남성과 동일한 Push(Day1)/Pull(Day3) 구조
+// 여성용: 엉덩이 자극은 Day2·Day4 힙 쓰러스트로 주 2회 (하단 도르래 없음 → 케이블 킥백 제외)
 const ROUTINES_FEMALE = {
   balance: {
     1: {
@@ -177,47 +167,42 @@ const ROUTINES_FEMALE = {
         { name: "머신/덤벨 플라이", target: "3세트 x 12~15회" },
         { name: "덤벨 숄더 프레스", target: "3세트 x 10~12회" },
         { name: "케이블 푸시다운", target: "3세트 x 12~15회" },
-        { name: "케이블 크런치", target: "3세트 x 15~20회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "케이블 크런치", target: "3세트 x 15~20회" }
       ]
     },
     2: {
-      name: "상체+하체 A (하체 위주)",
+      name: "상체+하체 A (허벅지 앞·엉덩이 + 가슴·이두)",
       exercises: [
         { name: "레그프레스", target: "4세트 x 12~15회" },
-        { name: "케이블 킥백", target: "3세트 x 12~15회 (좌우)" },
+        { name: "힙 쓰러스트", target: "3세트 x 12~15회" },
         { name: "덤벨 불가리안 스플릿 스쿼트", target: "3세트 x 10회 (좌우)" },
         { name: "레그 익스텐션", target: "3세트 x 15회" },
         { name: "카프레이즈", target: "2세트 x 15~20회" },
-        { name: "스컬크러셔", target: "3세트 x 12~15회" },
-        { name: "바벨 컬", target: "3세트 x 12회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "덤벨 클로즈그립 프레스", target: "3세트 x 12~15회" },
+        { name: "덤벨 컨센트레이션 컬", target: "3세트 x 12회" }
       ]
     },
     3: {
       name: "상체 B (Pull: 등+이두)",
       exercises: [
         { name: "랫풀다운", target: "3세트 x 10~12회" },
-        { name: "바벨 벤트오버 로우", target: "3세트 x 12회" },
         { name: "덤벨 원암 로우", target: "3세트 x 10회 (좌우)" },
+        { name: "체스트 서포티드 덤벨 로우", target: "3세트 x 12회" },
         { name: "페이스풀", target: "3세트 x 15회" },
         { name: "바벨 컬", target: "3세트 x 12회" },
         { name: "덤벨 해머컬", target: "3세트 x 12~15회" },
-        { name: "케이블 크런치", target: "3세트 x 15~20회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "케이블 크런치", target: "3세트 x 15~20회" }
       ]
     },
     4: {
-      name: "상체+하체 B (하체 위주)",
+      name: "상체+하체 B (엉덩이·허벅지 뒤 + 등·어깨)",
       exercises: [
         { name: "힙 쓰러스트", target: "4세트 x 10~12회" },
-        { name: "헥스바 데드리프트", target: "4세트 x 10~12회" },
-        { name: "케틀벨 고블릿 스쿼트", target: "2세트 x 12회" },
+        { name: "헥스바 데드리프트", target: "3세트 x 10~12회 (2회 남기고 종료)" },
+        { name: "덤벨 런지", target: "3세트 x 10회 (좌우)" },
         { name: "카프레이즈", target: "3세트 x 15~20회" },
-        { name: "덤벨 컨센트레이션 컬", target: "3세트 x 12회" },
         { name: "사이드 레터럴 레이즈", target: "4세트 x 12~15회" },
-        { name: "리어 델트 플라이", target: "3세트 x 12~15회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "리어 델트 플라이", target: "3세트 x 12~15회" }
       ]
     }
   },
@@ -230,47 +215,42 @@ const ROUTINES_FEMALE = {
         { name: "머신/덤벨 플라이", target: "3세트 x 10~12회" },
         { name: "덤벨 숄더 프레스", target: "4세트 x 8~10회" },
         { name: "케이블 푸시다운", target: "3세트 x 10~12회" },
-        { name: "케이블 크런치", target: "3세트 x 12~15회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "케이블 크런치", target: "3세트 x 12~15회" }
       ]
     },
     2: {
-      name: "상체+하체 A (하체 위주)",
+      name: "상체+하체 A (허벅지 앞·엉덩이 + 가슴·이두)",
       exercises: [
         { name: "레그프레스", target: "5세트 x 8~10회" },
-        { name: "케이블 킥백", target: "3세트 x 10~12회 (좌우)" },
+        { name: "힙 쓰러스트", target: "3세트 x 10~12회" },
         { name: "덤벨 불가리안 스플릿 스쿼트", target: "4세트 x 8회 (좌우)" },
         { name: "레그 익스텐션", target: "3세트 x 12회" },
         { name: "카프레이즈", target: "3세트 x 12~15회" },
-        { name: "스컬크러셔", target: "3세트 x 10~12회" },
-        { name: "바벨 컬", target: "3세트 x 10회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "덤벨 클로즈그립 프레스", target: "3세트 x 10~12회" },
+        { name: "덤벨 컨센트레이션 컬", target: "3세트 x 10회" }
       ]
     },
     3: {
       name: "상체 B (Pull: 등+이두)",
       exercises: [
         { name: "랫풀다운", target: "4세트 x 8~10회" },
-        { name: "바벨 벤트오버 로우", target: "4세트 x 8~10회" },
         { name: "덤벨 원암 로우", target: "3세트 x 8회 (좌우)" },
+        { name: "체스트 서포티드 덤벨 로우", target: "4세트 x 8~10회" },
         { name: "페이스풀", target: "3세트 x 15회" },
         { name: "바벨 컬", target: "3세트 x 10회" },
         { name: "덤벨 해머컬", target: "3세트 x 10~12회" },
-        { name: "케이블 크런치", target: "3세트 x 12~15회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "케이블 크런치", target: "3세트 x 12~15회" }
       ]
     },
     4: {
-      name: "상체+하체 B (하체 위주)",
+      name: "상체+하체 B (엉덩이·허벅지 뒤 + 등·어깨)",
       exercises: [
         { name: "힙 쓰러스트", target: "5세트 x 6~8회" },
-        { name: "헥스바 데드리프트", target: "5세트 x 8~10회" },
-        { name: "케틀벨 고블릿 스쿼트", target: "2세트 x 10회" },
+        { name: "헥스바 데드리프트", target: "4세트 x 8~10회 (2회 남기고 종료)" },
+        { name: "덤벨 런지", target: "3세트 x 8회 (좌우)" },
         { name: "카프레이즈", target: "4세트 x 12~15회" },
-        { name: "덤벨 컨센트레이션 컬", target: "3세트 x 10회" },
         { name: "사이드 레터럴 레이즈", target: "4세트 x 12~15회" },
-        { name: "리어 델트 플라이", target: "3세트 x 10~12회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "리어 델트 플라이", target: "3세트 x 10~12회" }
       ]
     }
   },
@@ -283,47 +263,42 @@ const ROUTINES_FEMALE = {
         { name: "머신/덤벨 플라이", target: "3세트 x 15~20회" },
         { name: "덤벨 숄더 프레스", target: "3세트 x 12~15회" },
         { name: "케이블 푸시다운", target: "3세트 x 15~20회" },
-        { name: "케이블 크런치", target: "3세트 x 20회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "케이블 크런치", target: "3세트 x 20회" }
       ]
     },
     2: {
-      name: "상체+하체 A (하체 위주)",
+      name: "상체+하체 A (허벅지 앞·엉덩이 + 가슴·이두)",
       exercises: [
         { name: "레그프레스", target: "3세트 x 15~20회" },
-        { name: "케이블 킥백", target: "3세트 x 15회 (좌우)" },
+        { name: "힙 쓰러스트", target: "3세트 x 15회" },
         { name: "덤벨 불가리안 스플릿 스쿼트", target: "3세트 x 12회 (좌우)" },
         { name: "레그 익스텐션", target: "3세트 x 20회" },
         { name: "카프레이즈", target: "2세트 x 20회" },
-        { name: "스컬크러셔", target: "3세트 x 15~20회" },
-        { name: "바벨 컬", target: "3세트 x 15회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "덤벨 클로즈그립 프레스", target: "3세트 x 15~20회" },
+        { name: "덤벨 컨센트레이션 컬", target: "3세트 x 15회" }
       ]
     },
     3: {
       name: "상체 B (Pull: 등+이두)",
       exercises: [
         { name: "랫풀다운", target: "3세트 x 12~15회" },
-        { name: "바벨 벤트오버 로우", target: "3세트 x 15회" },
         { name: "덤벨 원암 로우", target: "3세트 x 12회 (좌우)" },
+        { name: "체스트 서포티드 덤벨 로우", target: "3세트 x 15회" },
         { name: "페이스풀", target: "3세트 x 20회" },
         { name: "바벨 컬", target: "3세트 x 15회" },
         { name: "덤벨 해머컬", target: "3세트 x 15~20회" },
-        { name: "케이블 크런치", target: "3세트 x 20회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "케이블 크런치", target: "3세트 x 20회" }
       ]
     },
     4: {
-      name: "상체+하체 B (하체 위주)",
+      name: "상체+하체 B (엉덩이·허벅지 뒤 + 등·어깨)",
       exercises: [
         { name: "힙 쓰러스트", target: "3세트 x 15회" },
-        { name: "헥스바 데드리프트", target: "4세트 x 12~15회" },
-        { name: "케틀벨 고블릿 스쿼트", target: "2세트 x 15회" },
+        { name: "헥스바 데드리프트", target: "3세트 x 12~15회 (2회 남기고 종료)" },
+        { name: "덤벨 런지", target: "3세트 x 12회 (좌우)" },
         { name: "카프레이즈", target: "3세트 x 20회" },
-        { name: "덤벨 컨센트레이션 컬", target: "3세트 x 15회" },
         { name: "사이드 레터럴 레이즈", target: "4세트 x 15~20회" },
-        { name: "리어 델트 플라이", target: "3세트 x 15~20회" },
-        { name: "러닝", target: "자유 (시간+거리 기록)" }
+        { name: "리어 델트 플라이", target: "3세트 x 15~20회" }
       ]
     }
   }
@@ -359,6 +334,7 @@ const DEFAULT_BASE_WEIGHTS_MALE = {
   "랫풀다운": 40,
   "바벨 벤트오버 로우": 40,
   "덤벨 원암 로우": 16,
+  "체스트 서포티드 덤벨 로우": 12,
   "바벨 컬": 20,
   "덤벨 해머컬": 10,
   "덤벨 컨센트레이션 컬": 8,
@@ -369,6 +345,7 @@ const DEFAULT_BASE_WEIGHTS_MALE = {
   "루마니안 데드리프트": 40,
   "덤벨 불가리안 스플릿 스쿼트": 10,
   "케틀벨 고블릿 스쿼트": 16,
+  "덤벨 런지": 10,
   "레그 익스텐션": 20,
   "카프레이즈": 40,
   "힙 쓰러스트": 60,
@@ -394,6 +371,7 @@ const DEFAULT_BASE_WEIGHTS_FEMALE = {
   "랫풀다운": 25,
   "바벨 벤트오버 로우": 20,
   "덤벨 원암 로우": 8,
+  "체스트 서포티드 덤벨 로우": 6,
   "바벨 컬": 10,
   "덤벨 해머컬": 5,
   "덤벨 컨센트레이션 컬": 4,
@@ -404,10 +382,10 @@ const DEFAULT_BASE_WEIGHTS_FEMALE = {
   "루마니안 데드리프트": 25,
   "덤벨 불가리안 스플릿 스쿼트": 6,
   "케틀벨 고블릿 스쿼트": 10,
+  "덤벨 런지": 5,
   "레그 익스텐션": 14,
   "카프레이즈": 30,
   "힙 쓰러스트": 30,
-  "케이블 킥백": 4,
   // Day 4 — 어깨/팔
   "덤벨 숄더 프레스": 6,
   "사이드 레터럴 레이즈": 3,
@@ -519,8 +497,9 @@ const MASTER_EXERCISES = [
   { category: "가슴", name: "딥스", note: "가슴 하부+삼두 복합 자극" },
   { category: "가슴", name: "덤벨 클로즈그립 프레스", note: "가슴+삼두 동시 자극" },
   { category: "등", name: "랫풀다운", note: "등 넓이(광배근), 초보자 친화적" },
-  { category: "등", name: "바벨 벤트오버 로우", note: "등 두께, 척추기립근도 관여" },
+  { category: "등", name: "바벨 벤트오버 로우", note: "등 두께, 숙인 자세를 허리로 버텨 허리 부담 큼" },
   { category: "등", name: "덤벨 원암 로우", note: "좌우 따로, 벤치 지지라 허리 부담 적음" },
+  { category: "등", name: "체스트 서포티드 덤벨 로우", note: "인클라인 벤치에 엎드려 당김, 허리 부담 거의 없음" },
   { category: "등", name: "케이블 시티드 로우", note: "등 두께, 허리 고정된 채 당김" },
   { category: "등", name: "풀업", note: "등 넓이, 체중 이용 고난도" },
   { category: "등", name: "티바 로우", note: "등 두께 집중" },
@@ -530,7 +509,6 @@ const MASTER_EXERCISES = [
   { category: "어깨", name: "프론트 레이즈", note: "어깨 앞(전면) 집중" },
   { category: "어깨", name: "리어 델트 플라이", note: "어깨 뒤(후면), 자세 교정에도 도움" },
   { category: "어깨", name: "페이스풀", note: "어깨 뒤+회전근개, 자세 보강" },
-  { category: "어깨", name: "케이블 숄더 프레스", note: "어깨 전체, 케이블이라 자세 안정적" },
   { category: "팔", name: "바벨 컬", note: "이두 전체, 기본 컬 동작" },
   { category: "팔", name: "덤벨 컬", note: "이두 전체, 좌우 따로 조절 가능" },
   { category: "팔", name: "덤벨 해머컬", note: "이두+전완, 손목 중립 그립" },
@@ -550,7 +528,6 @@ const MASTER_EXERCISES = [
   { category: "하체", name: "카프레이즈", note: "종아리 집중" },
   { category: "하체", name: "루마니안 데드리프트", note: "햄스트링+엉덩이, 스트레치 자극" },
   { category: "하체", name: "힙 쓰러스트", note: "엉덩이(둔근) 집중, 힙업에 효과적" },
-  { category: "하체", name: "케이블 킥백", note: "엉덩이 고립, 가벼운 무게로 자극" },
   { category: "코어", name: "플랭크", note: "복근 전체+코어 안정성, 등척성 운동" },
   { category: "코어", name: "행잉 레그레이즈", note: "하복부 집중, 철봉 필요" },
   { category: "코어", name: "케이블 크런치", note: "복근 전체, 서서/무릎꿇고 가능해 공간 적게 씀" },
@@ -986,6 +963,7 @@ function init() {
   document.getElementById("monthly-report-btn").addEventListener("click", openReportModal);
   document.getElementById("close-report-btn").addEventListener("click", closeReportModal);
   document.getElementById("theme-toggle-btn").addEventListener("click", toggleTheme);
+  initGuideModal();
 
   document.getElementById("export-data-btn").addEventListener("click", exportData);
   document.getElementById("import-data-btn").addEventListener("click", () => {
@@ -1132,6 +1110,8 @@ function renderExercises() {
       row.appendChild(badge);
     }
 
+    row.appendChild(buildInfoButton(ex.name));
+
     const chevron = document.createElement("span");
     chevron.className = "exercise-chevron";
     chevron.textContent = "▸";
@@ -1153,6 +1133,14 @@ function renderExercises() {
       targetLine.className = "exercise-target";
       targetLine.textContent = ex.target;
       detail.appendChild(targetLine);
+
+      const listSug = getProgressionSuggestion(ex.name, ex.target);
+      if (listSug) {
+        detail.appendChild(buildSuggestionEl(listSug, ex.weight, (w) => {
+          currentExercises[idx].weight = w;
+          renderExercises();
+        }));
+      }
 
       if (!isBodyweight && !isCardioDistanceExercise(ex.name)) {
         const weightControl = document.createElement("div");
@@ -1247,9 +1235,9 @@ function renderExercises() {
 // ===== Day별 관련 운동 카테고리 (운동 추가 모달 필터링용) — 상체A/상+하체A/상체B/상+하체B 구조 =====
 const DAY_MUSCLE_CATEGORIES = {
   1: ["가슴", "어깨", "팔"],
-  2: ["하체", "팔"],
-  3: ["등", "팔"],
-  4: ["하체", "어깨", "팔"]
+  2: ["하체", "가슴", "어깨", "팔"],
+  3: ["등", "어깨", "팔"],
+  4: ["하체", "등", "어깨"]
 };
 
 let showAllExercisesInModal = false;
@@ -1316,9 +1304,12 @@ function renderExerciseModalList(query) {
     const item = document.createElement("div");
     item.className = "modal-item";
     item.innerHTML = `
-      <div class="modal-item-name">${ex.name}</div>
-      ${ex.note ? `<div class="modal-item-note">${ex.note}</div>` : ""}
+      <div class="modal-item-text">
+        <div class="modal-item-name">${ex.name}</div>
+        ${ex.note ? `<div class="modal-item-note">${ex.note}</div>` : ""}
+      </div>
     `;
+    item.appendChild(buildInfoButton(ex.name));
     item.addEventListener("click", () => selectExerciseFromModal(ex.name));
     list.appendChild(item);
   });
@@ -1567,6 +1558,7 @@ function renderHeroSession() {
   const nameEl = document.createElement("div");
   nameEl.className = "hero-ex-name";
   nameEl.textContent = ex.name;
+  nameEl.appendChild(buildInfoButton(ex.name));
   card.appendChild(nameEl);
 
   const targetEl = document.createElement("div");
@@ -1580,6 +1572,15 @@ function renderHeroSession() {
     lastEl.className = "hero-last-record";
     lastEl.textContent = `지난 기록 · ${lastRecord.date.slice(5).replace("-", "/")} · ${lastRecord.text}`;
     card.appendChild(lastEl);
+  }
+
+  const heroSug = getProgressionSuggestion(ex.name, ex.target);
+  if (heroSug) {
+    card.appendChild(buildSuggestionEl(heroSug, ex.weight, (w) => {
+      currentExercises[heroIndex].weight = w;
+      persistActiveSession();
+      renderHeroSession();
+    }));
   }
 
   if (isCardioDistanceExercise(ex.name)) {
@@ -1771,7 +1772,7 @@ function getLastRecordForExercise(name) {
     }
 
     if (!isCardio && match && Array.isArray(match.sets) && match.sets.length > 0) {
-      const best = match.sets[match.sets.length - 1];
+      const best = match.sets.reduce((a, b) => ((parseFloat(b.weight) || 0) > (parseFloat(a.weight) || 0) ? b : a), match.sets[0]);
       const text = currentMode === "bodyweight"
         ? `${best.reps || "-"}회 × ${match.sets.length}세트`
         : `${best.weight}kg × ${best.reps || "-"}회`;
@@ -2548,3 +2549,327 @@ function showToast(msg) {
 }
 
 init();
+
+// ============================================================
+// ===== 운동 가이드 · 내 기록 · 점진적 과부하 제안 (2026-12) =====
+// 사진: free-exercise-db (퍼블릭 도메인), 설명: 자체 작성 (exercise-guide.js)
+// ============================================================
+const BACK_RISK_LABEL = { low: "허리 부담 낮음", mid: "허리 부담 중간", high: "허리 부담 높음" };
+let guideAnimTimer = null;
+
+// ---- 근육 지도 SVG (앞/뒤) ----
+function buildMuscleMapSVG(primary, secondary) {
+  const P = new Set(primary || []), S = new Set(secondary || []);
+  const c = k => (P.has(k) ? "mm-p" : (S.has(k) ? "mm-s" : "mm-n"));
+  const e = (k, cx, cy, rx, ry) => `<ellipse class="${c(k)}" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`;
+  const r = (k, x, y, w, h, rr) => `<rect class="${c(k)}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rr}"/>`;
+  const poly = (k, pts) => `<polygon class="${c(k)}" points="${pts}"/>`;
+  const body = `
+    <circle class="mm-body" cx="50" cy="13" r="9"/>
+    <rect class="mm-body" x="45" y="20" width="10" height="9" rx="3"/>
+    <rect class="mm-body" x="30" y="28" width="40" height="62" rx="10"/>
+    <rect class="mm-body" x="33" y="84" width="34" height="20" rx="8"/>
+    <rect class="mm-body" x="17" y="31" width="11" height="37" rx="5"/>
+    <rect class="mm-body" x="72" y="31" width="11" height="37" rx="5"/>
+    <rect class="mm-body" x="14" y="66" width="10" height="32" rx="5"/>
+    <rect class="mm-body" x="76" y="66" width="10" height="32" rx="5"/>
+    <rect class="mm-body" x="33" y="100" width="15" height="52" rx="7"/>
+    <rect class="mm-body" x="52" y="100" width="15" height="52" rx="7"/>
+    <rect class="mm-body" x="35" y="150" width="12" height="44" rx="6"/>
+    <rect class="mm-body" x="53" y="150" width="12" height="44" rx="6"/>`;
+  const front = body +
+    e("sdelt", 22, 38, 4, 7) + e("sdelt", 78, 38, 4, 7) +
+    e("fdelt", 30, 35, 6, 7) + e("fdelt", 70, 35, 6, 7) +
+    r("chest", 32, 36, 17, 16, 5) + r("chest", 51, 36, 17, 16, 5) +
+    e("biceps", 22, 53, 4.5, 11) + e("biceps", 78, 53, 4.5, 11) +
+    e("forearm", 19, 81, 4, 13) + e("forearm", 81, 81, 4, 13) +
+    e("oblique", 36, 69, 4, 12) + e("oblique", 64, 69, 4, 12) +
+    r("abs", 43, 55, 14, 33, 4) +
+    e("quads", 40, 123, 7, 21) + e("quads", 60, 123, 7, 21) +
+    e("adductor", 47.5, 111, 2.5, 10) + e("adductor", 52.5, 111, 2.5, 10) +
+    e("calves", 41, 169, 5, 14) + e("calves", 59, 169, 5, 14);
+  const back = body +
+    poly("traps", "50,21 36,32 50,49 64,32") +
+    e("sdelt", 22, 38, 4, 7) + e("sdelt", 78, 38, 4, 7) +
+    e("rdelt", 30, 36, 6, 7) + e("rdelt", 70, 36, 6, 7) +
+    poly("lats", "33,41 48,47 47,75 36,67") + poly("lats", "67,41 52,47 53,75 64,67") +
+    r("lowback", 44, 70, 12, 18, 4) +
+    e("triceps", 22, 53, 4.5, 11) + e("triceps", 78, 53, 4.5, 11) +
+    e("forearm", 19, 81, 4, 13) + e("forearm", 81, 81, 4, 13) +
+    e("glutes", 42, 96, 8, 10) + e("glutes", 58, 96, 8, 10) +
+    e("hams", 40, 129, 6.5, 17) + e("hams", 60, 129, 6.5, 17) +
+    e("calves", 41, 167, 5.5, 14) + e("calves", 59, 167, 5.5, 14);
+  return `<svg class="muscle-map" viewBox="0 0 215 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="자극 부위">
+    <g>${front}</g><g transform="translate(115,0)">${back}</g>
+    <text x="50" y="208" class="mm-label">앞</text><text x="165" y="208" class="mm-label">뒤</text>
+  </svg>`;
+}
+
+// ---- 기록 분석 ----
+function parseRepNumber(r) {
+  const n = parseFloat(String(r === undefined || r === null ? "" : r).replace(/[^0-9.]/g, ""));
+  return Number.isFinite(n) ? n : 0;
+}
+
+// Epley 공식 (반복 15회 초과는 오차가 커서 15회로 캡)
+function estimate1RM(weight, reps) {
+  const w = parseFloat(weight), r = parseRepNumber(reps);
+  if (!(w > 0) || !(r > 0)) return 0;
+  if (r === 1) return w;
+  return w * (1 + Math.min(r, 15) / 30);
+}
+
+function getExerciseHistory(name) {
+  const logs = getLogs();
+  return Object.keys(logs).sort().map(dateKey => {
+    const entry = logs[dateKey];
+    if (!entry || entry.day === "rest" || !Array.isArray(entry.exercises)) return null;
+    const ex = entry.exercises.find(e => e.name === name);
+    if (!ex) return null;
+    if (ex.cardio) return { date: dateKey, cardio: ex.cardio };
+    const sets = Array.isArray(ex.sets) ? ex.sets : [];
+    if (sets.length === 0) return null;
+    let topWeight = 0, bestE1RM = 0, volume = 0;
+    sets.forEach(s => {
+      const w = parseFloat(s.weight) || 0, r = parseRepNumber(s.reps);
+      topWeight = Math.max(topWeight, w);
+      bestE1RM = Math.max(bestE1RM, estimate1RM(w, r));
+      volume += w * r;
+    });
+    return { date: dateKey, sets, topWeight, bestE1RM, volume };
+  }).filter(Boolean);
+}
+
+// ---- 점진적 과부하 제안 (더블 프로그레션: 반복수 상한을 다 채우면 무게 ↑) ----
+function parseRepRange(target) {
+  const m = String(target || "").match(/x\s*(\d+)(?:\s*~\s*(\d+))?\s*회/);
+  if (!m) return null;
+  const min = parseInt(m[1], 10), max = m[2] ? parseInt(m[2], 10) : min;
+  return { min, max };
+}
+
+function getWeightIncrement(name) {
+  if (/레터럴|리어 델트|컨센트레이션|컬 21s|프론트 레이즈|플라이|킥백/.test(name)) return 1;
+  if (/레그프레스/.test(name)) return 5;
+  if (/바벨|헥스바|데드리프트|스쿼트|힙 쓰러스트/.test(name)) return 2.5;
+  if (/덤벨|케틀벨/.test(name)) return 2;
+  return 2.5;
+}
+
+function getProgressionSuggestion(name, target) {
+  if (currentMode === "bodyweight" || isCardioDistanceExercise(name)) return null;
+  const range = parseRepRange(target);
+  if (!range) return null;
+  const todayKey = getLocalDateKey();
+  const hist = getExerciseHistory(name).filter(h => h.date !== todayKey && !h.cardio);
+  const last = hist[hist.length - 1];
+  if (!last || !(last.topWeight > 0)) return null;
+
+  const top = last.topWeight;
+  const workingReps = last.sets.filter(s => (parseFloat(s.weight) || 0) === top).map(s => parseRepNumber(s.reps)).filter(r => r > 0);
+  if (workingReps.length === 0) return null;
+
+  const targetSets = parseTargetSetCount(target) || workingReps.length;
+  const guide = typeof getExerciseGuide === "function" ? getExerciseGuide(name) : null;
+  const backWarn = guide && guide.back === "high" ? " 자세가 조금이라도 흔들리면 올리지 마세요." : "";
+
+  if (workingReps.length >= targetSets && workingReps.every(r => r >= range.max)) {
+    const inc = getWeightIncrement(name);
+    const next = Math.round((top + inc) * 10) / 10;
+    return { type: "up", weight: next, short: `${next}kg (+${inc})`,
+      text: `지난번 ${top}kg로 ${targetSets}세트 모두 ${range.max}회를 채웠어요. 오늘은 ${next}kg에 도전해보세요.${backWarn}` };
+  }
+  if (workingReps.some(r => r < range.min)) {
+    return { type: "hold", weight: top, short: `${top}kg 유지 · 반복수 채우기`,
+      text: `지난번 ${top}kg에서 ${range.min}회를 못 채운 세트가 있어요. 같은 무게로 반복수부터 채워요.` };
+  }
+  return { type: "reps", weight: top, short: `${top}kg 유지 · 세트당 +1~2회`,
+    text: `${top}kg는 그대로 두고 세트마다 1~2회씩 더 해보세요. 모든 세트가 ${range.max}회가 되면 무게를 올려요.` };
+}
+
+function buildSuggestionEl(sug, currentWeight, onApply) {
+  const wrap = document.createElement("div");
+  wrap.className = "suggest-line suggest-" + sug.type;
+  const txt = document.createElement("span");
+  txt.textContent = `🎯 오늘 제안 · ${sug.short}`;
+  wrap.appendChild(txt);
+  if (parseFloat(currentWeight) !== sug.weight) {
+    const btn = document.createElement("button");
+    btn.className = "suggest-apply-btn";
+    btn.textContent = "적용";
+    btn.addEventListener("click", (e) => { e.stopPropagation(); onApply(sug.weight); });
+    wrap.appendChild(btn);
+  }
+  return wrap;
+}
+
+function buildInfoButton(name) {
+  const btn = document.createElement("button");
+  btn.className = "info-btn";
+  btn.setAttribute("aria-label", `${name} 운동 가이드`);
+  btn.textContent = "i";
+  btn.addEventListener("click", (e) => { e.stopPropagation(); openGuideModal(name); });
+  return btn;
+}
+
+// ---- 가이드 시트 ----
+function buildSparkline(values) {
+  if (values.length < 2) return "";
+  const W = 280, H = 56, pad = 6;
+  const min = Math.min(...values), max = Math.max(...values);
+  const span = max - min || 1;
+  const pts = values.map((v, i) => {
+    const x = pad + (i * (W - pad * 2)) / (values.length - 1);
+    const y = H - pad - ((v - min) / span) * (H - pad * 2);
+    return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+  });
+  const last = pts[pts.length - 1];
+  return `<svg class="sparkline" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+    <polyline points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${last[0]}" cy="${last[1]}" r="3.5" fill="currentColor"/>
+  </svg>`;
+}
+
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+
+function buildGuideHistoryHTML(name) {
+  const hist = getExerciseHistory(name);
+  if (hist.length === 0) {
+    return `<div class="guide-empty">아직 기록이 없어요. 첫 기록을 남기면 여기서 성장 그래프를 볼 수 있어요.</div>`;
+  }
+  const recent = hist.slice(-5).reverse();
+  const md = d => d.slice(5).replace("-", "/");
+
+  if (isCardioDistanceExercise(name)) {
+    const rows = recent.filter(h => h.cardio).map(h =>
+      `<div class="guide-hist-row"><span>${md(h.date)}</span><span>${h.cardio.distanceKm}km · ${h.cardio.durationMin}분 · ${formatPace(h.cardio.durationMin, h.cardio.distanceKm)}</span></div>`).join("");
+    return `<div class="guide-hist-list">${rows}</div>`;
+  }
+
+  const strength = hist.filter(h => !h.cardio);
+  const prWeight = Math.max(...strength.map(h => h.topWeight));
+  const bestE1RM = Math.max(...strength.map(h => h.bestE1RM));
+  const e1rmSeries = strength.slice(-12).map(h => h.bestE1RM).filter(v => v > 0);
+  const first = strength[0], lastS = strength[strength.length - 1];
+  const delta = first && lastS && strength.length > 1 ? Math.round((lastS.bestE1RM - first.bestE1RM) * 10) / 10 : null;
+
+  const rows = recent.filter(h => !h.cardio).map(h =>
+    `<div class="guide-hist-row"><span>${md(h.date)}</span><span>${escapeHTML(formatSetsDetail(h.sets))}</span></div>`).join("");
+
+  return `
+    <div class="guide-stats">
+      <div class="guide-stat"><div class="gs-num">${prWeight || "-"}<small>kg</small></div><div class="gs-label">최고 무게</div></div>
+      <div class="guide-stat"><div class="gs-num">${bestE1RM ? Math.round(bestE1RM) : "-"}<small>kg</small></div><div class="gs-label">추정 1RM</div></div>
+      <div class="guide-stat"><div class="gs-num">${strength.length}<small>회</small></div><div class="gs-label">기록</div></div>
+    </div>
+    ${e1rmSeries.length >= 2 ? `<div class="guide-spark-wrap">${buildSparkline(e1rmSeries)}<div class="guide-spark-cap">추정 1RM 추이 (최근 ${e1rmSeries.length}회)${delta !== null ? ` · 처음 대비 ${delta >= 0 ? "+" : ""}${delta}kg` : ""}</div></div>` : ""}
+    <div class="guide-hist-list">${rows}</div>
+    <div class="guide-footnote">추정 1RM은 무게와 반복수로 계산한 참고값이에요. 실제로 1회 최대 무게를 시도할 필요는 없어요.</div>`;
+}
+
+function openGuideModal(name) {
+  const g = typeof getExerciseGuide === "function" ? getExerciseGuide(name) : null;
+  const master = MASTER_EXERCISES.find(e => e.name === name) || BODYWEIGHT_MASTER_EXERCISES.find(e => e.name === name);
+  const titleEl = document.getElementById("guide-title");
+  const body = document.getElementById("guide-body");
+  titleEl.textContent = name;
+
+  let html = "";
+  const tags = [];
+  if (master) tags.push(`<span class="guide-tag">${master.category}</span>`);
+  if (g) tags.push(`<span class="guide-tag back-${g.back}">${BACK_RISK_LABEL[g.back]}</span>`);
+  if (tags.length) html += `<div class="guide-tags">${tags.join("")}</div>`;
+  if (master && master.note) html += `<div class="guide-note">${escapeHTML(master.note)}</div>`;
+
+  if (g && g.img) {
+    html += `
+      <div class="guide-media" id="guide-media">
+        <img src="images/ex/${g.img}-0.jpg" alt="${escapeHTML(name)} 시작 자세" class="gm-img gm-start" loading="lazy">
+        <img src="images/ex/${g.img}-1.jpg" alt="${escapeHTML(name)} 끝 자세" class="gm-img gm-end" loading="lazy">
+        <div class="gm-badge" id="gm-badge">시작 자세</div>
+        <div class="gm-hint">탭하면 멈춤</div>
+      </div>`;
+  }
+
+  if (g) {
+    const chips = [
+      ...g.primary.map(k => `<span class="mchip mchip-p">${MUSCLE_LABELS[k]}</span>`),
+      ...g.secondary.map(k => `<span class="mchip mchip-s">${MUSCLE_LABELS[k]}</span>`)
+    ].join("");
+    html += `
+      <div class="guide-section">
+        <div class="guide-h">자극 부위</div>
+        <div class="guide-muscle-row">
+          ${buildMuscleMapSVG(g.primary, g.secondary)}
+          <div class="guide-muscle-legend">
+            <div class="mchips">${chips}</div>
+            <div class="mlegend"><i class="ml-p"></i>주동근 <i class="ml-s"></i>보조근</div>
+          </div>
+        </div>
+      </div>
+      <div class="guide-section">
+        <div class="guide-h">수행 방법</div>
+        <ol class="guide-steps">${g.steps.map(s => `<li>${escapeHTML(s)}</li>`).join("")}</ol>
+      </div>
+      <div class="guide-section guide-two">
+        <div><div class="guide-h ok">✓ 핵심 포인트</div><ul class="guide-list">${g.cues.map(s => `<li>${escapeHTML(s)}</li>`).join("")}</ul></div>
+        <div><div class="guide-h ng">✕ 흔한 실수</div><ul class="guide-list">${g.mistakes.map(s => `<li>${escapeHTML(s)}</li>`).join("")}</ul></div>
+      </div>`;
+    if (g.backNote) {
+      html += `<div class="guide-back-note back-${g.back}">🛡️ ${escapeHTML(g.backNote)}</div>`;
+    }
+  } else {
+    html += `<div class="guide-empty">이 운동은 아직 자세한 가이드가 없어요. 아래 영상 검색을 이용해주세요.</div>`;
+  }
+
+  html += `<a class="guide-video-btn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(name + " 자세")}" target="_blank" rel="noopener">▶ 유튜브에서 자세 영상 보기</a>`;
+
+  const exInList = currentExercises.find(e => e.name === name);
+  const sug = exInList ? getProgressionSuggestion(name, exInList.target) : null;
+  html += `<div class="guide-section"><div class="guide-h">내 기록</div>
+    ${sug ? `<div class="guide-suggest suggest-${sug.type}">🎯 ${escapeHTML(sug.text)}</div>` : ""}
+    ${buildGuideHistoryHTML(name)}</div>`;
+
+  if (g && g.img) html += `<div class="guide-credit">사진: free-exercise-db (퍼블릭 도메인)</div>`;
+
+  body.innerHTML = html;
+  document.getElementById("guide-modal").classList.add("open");
+  body.scrollTop = 0;
+  startGuideAnimation();
+}
+
+function startGuideAnimation() {
+  stopGuideAnimation();
+  const media = document.getElementById("guide-media");
+  if (!media) return;
+  const badge = document.getElementById("gm-badge");
+  let paused = false;
+  const flip = () => {
+    media.classList.toggle("show-end");
+    if (badge) badge.textContent = media.classList.contains("show-end") ? "끝 자세" : "시작 자세";
+  };
+  guideAnimTimer = setInterval(() => { if (!paused) flip(); }, 1400);
+  media.addEventListener("click", () => {
+    paused = !paused;
+    media.classList.toggle("paused", paused);
+    if (paused) flip();
+  });
+}
+
+function stopGuideAnimation() {
+  if (guideAnimTimer) { clearInterval(guideAnimTimer); guideAnimTimer = null; }
+}
+
+function closeGuideModal() {
+  stopGuideAnimation();
+  document.getElementById("guide-modal").classList.remove("open");
+}
+
+function initGuideModal() {
+  document.getElementById("close-guide-btn").addEventListener("click", closeGuideModal);
+  document.getElementById("guide-modal").addEventListener("click", (e) => {
+    if (e.target.id === "guide-modal") closeGuideModal();
+  });
+}

@@ -23,7 +23,14 @@
   --r-sm: 10px;
 }
 
+:root {
+  --mm-n: #34373B;
+  --mm-hi: #2BD4BD;
+}
+
 :root[data-theme="light"] {
+  --mm-n: #D5D9DD;
+  --mm-hi: #0E8A7C;
   --bg: #F5F6F7;
   --surface: #FFFFFF;
   --surface-2: #EEF0F2;
@@ -1210,6 +1217,14 @@ header p {
   padding: 13px 10px;
   border-bottom: 1px solid var(--divider);
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-item-text {
+  flex: 1;
+  min-width: 0;
 }
 
 .modal-item-name {
@@ -1597,3 +1612,393 @@ header p {
   font-weight: 600;
   text-align: center;
 }
+
+
+/* ============================================================
+   운동 가이드 시트 · 오늘 제안 (2026-12)
+   ============================================================ */
+.info-btn {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-faint);
+  background: transparent;
+  color: var(--ink-dim);
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.info-btn:active,
+.info-btn.pressed {
+  background: var(--surface-2);
+}
+
+.hero-ex-name .info-btn {
+  margin-left: 8px;
+  vertical-align: middle;
+  position: relative;
+  top: -2px;
+}
+
+.suggest-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.suggest-line.suggest-up {
+  box-shadow: inset 3px 0 0 var(--mm-hi);
+}
+
+.suggest-line.suggest-hold {
+  box-shadow: inset 3px 0 0 var(--bau-yellow);
+}
+
+.suggest-line.suggest-reps {
+  box-shadow: inset 3px 0 0 var(--ink-faint);
+}
+
+.suggest-apply-btn {
+  flex: 0 0 auto;
+  border: none;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 800;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.guide-box {
+  max-height: 90vh;
+  padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  animation: sheetUp 0.22s ease;
+}
+
+@keyframes sheetUp {
+  from { transform: translateY(24px); opacity: 0.6; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.guide-header {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.guide-header .modal-close {
+  height: 36px;
+  flex: 0 0 auto;
+}
+
+.guide-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 -18px;
+  padding: 0 18px 8px;
+}
+
+.guide-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.guide-tag {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-dim);
+}
+
+.guide-tag.back-low { color: var(--success); }
+.guide-tag.back-mid { color: var(--bau-yellow); }
+.guide-tag.back-high { color: var(--bau-red); }
+
+.guide-note {
+  font-size: 13px;
+  color: var(--ink-dim);
+  margin-bottom: 12px;
+}
+
+.guide-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--surface-2);
+  margin-bottom: 14px;
+  cursor: pointer;
+}
+
+.gm-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.35s ease;
+}
+
+.gm-end { opacity: 0; }
+.guide-media.show-end .gm-end { opacity: 1; }
+.guide-media.show-end .gm-start { opacity: 0; }
+
+.gm-badge,
+.gm-hint {
+  position: absolute;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+}
+
+.gm-badge { left: 10px; top: 10px; }
+.gm-hint { right: 10px; bottom: 10px; opacity: 0.8; font-weight: 600; }
+.guide-media.paused .gm-hint::after { content: " · 다시 탭하면 재생"; }
+
+.guide-section {
+  margin-bottom: 16px;
+}
+
+.guide-h {
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.guide-h.ok { color: var(--success); }
+.guide-h.ng { color: var(--bau-red); }
+
+.guide-muscle-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.muscle-map {
+  width: 52%;
+  max-width: 200px;
+  flex: 0 0 auto;
+}
+
+.mm-body { fill: var(--surface-2); }
+.mm-n { fill: var(--mm-n); }
+.mm-p { fill: var(--mm-hi); }
+.mm-s { fill: var(--mm-hi); opacity: 0.38; }
+.mm-label { fill: var(--ink-faint); font-size: 10px; font-weight: 700; text-anchor: middle; }
+
+.guide-muscle-legend {
+  flex: 1;
+  min-width: 0;
+}
+
+.mchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.mchip {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.mchip-p { background: var(--mm-hi); color: #062b27; }
+.mchip-s { background: var(--surface-2); color: var(--ink-dim); }
+
+.mlegend {
+  font-size: 11px;
+  color: var(--ink-faint);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mlegend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-left: 4px;
+}
+
+.mlegend i:first-child { margin-left: 0; }
+.ml-p { background: var(--mm-hi); }
+.ml-s { background: var(--mm-hi); opacity: 0.38; }
+
+.guide-steps,
+.guide-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.guide-steps li { margin-bottom: 4px; }
+.guide-list { font-size: 12.5px; color: var(--ink-dim); padding-left: 16px; }
+.guide-list li { margin-bottom: 3px; }
+
+.guide-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+  padding: 12px;
+}
+
+.guide-back-note {
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  margin-bottom: 14px;
+}
+
+.guide-back-note.back-high { box-shadow: inset 3px 0 0 var(--bau-red); }
+.guide-back-note.back-mid { box-shadow: inset 3px 0 0 var(--bau-yellow); }
+.guide-back-note.back-low { box-shadow: inset 3px 0 0 var(--success); }
+
+.guide-video-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+  padding: 12px;
+  margin-bottom: 18px;
+}
+
+.guide-suggest {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  margin-bottom: 10px;
+}
+
+.guide-suggest.suggest-up { box-shadow: inset 3px 0 0 var(--mm-hi); }
+.guide-suggest.suggest-hold { box-shadow: inset 3px 0 0 var(--bau-yellow); }
+.guide-suggest.suggest-reps { box-shadow: inset 3px 0 0 var(--ink-faint); }
+
+.guide-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.guide-stat {
+  background: var(--surface-2);
+  border-radius: var(--r-sm);
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.gs-num {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.gs-num small {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-dim);
+  margin-left: 1px;
+}
+
+.gs-label {
+  font-size: 11px;
+  color: var(--ink-faint);
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.guide-spark-wrap {
+  color: var(--mm-hi);
+  margin-bottom: 10px;
+}
+
+.sparkline {
+  width: 100%;
+  height: 56px;
+  display: block;
+}
+
+.guide-spark-cap {
+  font-size: 11px;
+  color: var(--ink-faint);
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.guide-hist-list {
+  border-top: 1px solid var(--divider);
+}
+
+.guide-hist-row {
+  display: flex;
+  gap: 12px;
+  font-size: 12.5px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.guide-hist-row span:first-child {
+  flex: 0 0 40px;
+  color: var(--ink-faint);
+  font-weight: 700;
+}
+
+.guide-hist-row span:last-child {
+  color: var(--ink-dim);
+  min-width: 0;
+  word-break: keep-all;
+}
+
+.guide-empty,
+.guide-footnote,
+.guide-credit {
+  font-size: 12px;
+  color: var(--ink-faint);
+  line-height: 1.5;
+}
+
+.guide-empty { padding: 8px 0 12px; }
+.guide-footnote { margin-top: 8px; }
+.guide-credit { text-align: center; margin: 4px 0 6px; font-size: 11px; }
