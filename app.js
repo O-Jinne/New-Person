@@ -2786,8 +2786,8 @@ function openGuideModal(name) {
   if (g && g.img) {
     html += `
       <div class="guide-media" id="guide-media">
-        <img src="images/ex/${g.img}-0.jpg" alt="${escapeHTML(name)} 시작 자세" class="gm-img gm-start" loading="lazy">
-        <img src="images/ex/${g.img}-1.jpg" alt="${escapeHTML(name)} 끝 자세" class="gm-img gm-end" loading="lazy">
+        <img src="images/ex/${g.img}-0.jpg" data-fallback="${g.img}-0.jpg" alt="${escapeHTML(name)} 시작 자세" class="gm-img gm-start">
+        <img src="images/ex/${g.img}-1.jpg" data-fallback="${g.img}-1.jpg" alt="${escapeHTML(name)} 끝 자세" class="gm-img gm-end">
         <div class="gm-badge" id="gm-badge">시작 자세</div>
         <div class="gm-hint">탭하면 멈춤</div>
       </div>`;
@@ -2835,6 +2835,18 @@ function openGuideModal(name) {
   if (g && g.img) html += `<div class="guide-credit">사진: free-exercise-db (퍼블릭 도메인)</div>`;
 
   body.innerHTML = html;
+  // 사진 경로: images/ex/ 폴더 → 없으면 저장소 맨 위(루트) → 그래도 없으면 사진 영역 숨김
+  body.querySelectorAll(".gm-img").forEach(img => {
+    img.addEventListener("error", () => {
+      if (img.dataset.fallback && !img.dataset.triedRoot) {
+        img.dataset.triedRoot = "1";
+        img.src = img.dataset.fallback;
+      } else {
+        const media = document.getElementById("guide-media");
+        if (media) media.style.display = "none";
+      }
+    });
+  });
   document.getElementById("guide-modal").classList.add("open");
   body.scrollTop = 0;
   startGuideAnimation();
