@@ -1,5 +1,5 @@
 // ===== 운동 가이드 데이터 =====
-// 사진: free-exercise-db (github.com/yuhonas/free-exercise-db, 퍼블릭 도메인 Unlicense)
+// 그림은 exercise-art.js 참고 (img 필드는 이전 사진 ID, 현재 미사용)
 // 설명·근육·주의사항: 새사람 프로젝트 자체 작성 (한국어)
 // 근육 키: chest, fdelt(전면 어깨), sdelt(측면 어깨), rdelt(후면 어깨), biceps, triceps, forearm,
 //          abs, oblique, quads, hams, glutes, calves, lats, traps, lowback, adductor

@@ -2552,7 +2552,7 @@ init();
 
 // ============================================================
 // ===== 운동 가이드 · 내 기록 · 점진적 과부하 제안 (2026-12) =====
-// 사진: free-exercise-db (퍼블릭 도메인), 설명: 자체 작성 (exercise-guide.js)
+// 그림: Workout Guide·Everkinetic (CC BY-SA 4.0, exercise-art.js), 설명: 자체 작성 (exercise-guide.js)
 // ============================================================
 const BACK_RISK_LABEL = { low: "허리 부담 낮음", mid: "허리 부담 중간", high: "허리 부담 높음" };
 let guideAnimTimer = null;
@@ -2783,11 +2783,14 @@ function openGuideModal(name) {
   if (tags.length) html += `<div class="guide-tags">${tags.join("")}</div>`;
   if (master && master.note) html += `<div class="guide-note">${escapeHTML(master.note)}</div>`;
 
-  if (g && g.img) {
+  const artKey = typeof EXERCISE_ART_MAP !== "undefined" ? EXERCISE_ART_MAP[name] : null;
+  const art = artKey && typeof EXERCISE_ART !== "undefined" ? EXERCISE_ART[artKey] : null;
+  if (art) {
+    const fig = (d, cls, label) => `<svg class="gm-img ${cls}" viewBox="0 0 512 512" role="img" aria-label="${escapeHTML(name)} ${label}"><path fill="currentColor" fill-rule="evenodd" d="${d}"/></svg>`;
     html += `
       <div class="guide-media" id="guide-media">
-        <img src="images/ex/${g.img}-0.jpg" data-fallback="${g.img}-0.jpg" alt="${escapeHTML(name)} 시작 자세" class="gm-img gm-start">
-        <img src="images/ex/${g.img}-1.jpg" data-fallback="${g.img}-1.jpg" alt="${escapeHTML(name)} 끝 자세" class="gm-img gm-end">
+        ${fig(art[0], "gm-start", "시작 자세")}
+        ${fig(art[1], "gm-end", "끝 자세")}
         <div class="gm-badge" id="gm-badge">시작 자세</div>
         <div class="gm-hint">탭하면 멈춤</div>
       </div>`;
@@ -2832,21 +2835,9 @@ function openGuideModal(name) {
     ${sug ? `<div class="guide-suggest suggest-${sug.type}">🎯 ${escapeHTML(sug.text)}</div>` : ""}
     ${buildGuideHistoryHTML(name)}</div>`;
 
-  if (g && g.img) html += `<div class="guide-credit">사진: free-exercise-db (퍼블릭 도메인)</div>`;
+  if (art) html += `<div class="guide-credit">그림: Workout Guide · Everkinetic (CC BY-SA 4.0), 잔선 정리</div>`;
 
   body.innerHTML = html;
-  // 사진 경로: images/ex/ 폴더 → 없으면 저장소 맨 위(루트) → 그래도 없으면 사진 영역 숨김
-  body.querySelectorAll(".gm-img").forEach(img => {
-    img.addEventListener("error", () => {
-      if (img.dataset.fallback && !img.dataset.triedRoot) {
-        img.dataset.triedRoot = "1";
-        img.src = img.dataset.fallback;
-      } else {
-        const media = document.getElementById("guide-media");
-        if (media) media.style.display = "none";
-      }
-    });
-  });
   document.getElementById("guide-modal").classList.add("open");
   body.scrollTop = 0;
   startGuideAnimation();

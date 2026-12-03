@@ -29,7 +29,7 @@ Day 1~4 루틴을 선택하고, 각 운동을 체크하고, 실제로 친 무게
    - `style.css`
    - `app.js`
    - `exercise-guide.js`
-   - `images` 폴더 (운동 자세 사진, 폴더째 끌어다 놓으면 돼요)
+   - `exercise-art.js` (운동 자세 그림)
 3. 하단에 `Commit changes` 클릭
 
 ### 4단계: GitHub Pages 활성화
@@ -95,7 +95,7 @@ Firebase 같은 클라우드 데이터베이스를 연결해야 해. 이건 다�
 - [x] 성별(남/여) × 목표모드(벌크업/균형/감량) 6가지 루틴
 - [x] 대운동 고정 + Day별 관련 운동만 필터링해서 추가
 - [x] 운동 목록에 부위/특징 설명 표시
-- [x] 운동 가이드 (i 버튼): 자세 사진(시작↔끝 자동 전환), 자극 부위 근육 지도, 수행 방법, 핵심 포인트·흔한 실수, 허리 부담 등급, 유튜브 영상 검색
+- [x] 운동 가이드 (i 버튼): 자세 그림(시작↔끝 자동 전환), 자극 부위 근육 지도, 수행 방법, 핵심 포인트·흔한 실수, 허리 부담 등급, 유튜브 영상 검색
 - [x] 운동별 내 기록: 최고 무게, 추정 1RM, 성장 그래프, 최근 5회 기록
 - [x] 🎯 오늘 제안: 지난 기록 기반 점진적 과부하(더블 프로그레션) 무게 제안 + 탭 한 번에 적용
 - [ ] Firebase 연동으로 여러 기기 동기화
@@ -104,4 +104,4 @@ Firebase 같은 클라우드 데이터베이스를 연결해야 해. 이건 다�
 막히는 부분 있으면 Claude한테 다시 물어봐서 이어서 개발하면 돼!
 
 ---
-운동 사진 출처: [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (퍼블릭 도메인 / Unlicense). 운동 설명은 자체 작성.
+운동 그림 출처: [Workout Guide](https://github.com/bryllim/workout-guide) (Bryl Lim), 원본 [Everkinetic](https://github.com/everkinetic/data) — [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). 변경 사항: 잔선 제거 및 좌표 단순화(exercise-art.js, 같은 라이선스). 운동 설명은 자체 작성.
